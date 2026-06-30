@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriNest | Cart</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .cart-container{
+            width:80%;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .cart-title{
+            text-align:center;
+            color:#2e7d32;
+            margin-bottom:25px;
+        }
+
+        .cart-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px;
+            margin:10px 0;
+            border-bottom:1px solid #ddd;
+        }
+
+        .remove-btn{
+            background:#d32f2f;
+            color:white;
+            padding:8px 15px;
+            border-radius:8px;
+            text-decoration:none;
+        }
+
+        .remove-btn:hover{
+            background:#b71c1c;
+        }
+
+        .continue-btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:#2e7d32;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+        .continue-btn:hover{
+            background:#1b5e20;
+        }
+
+        .empty{
+            text-align:center;
+            color:#666;
+            margin:30px;
+        }
+
+        .count{
+            text-align:center;
+            color:#555;
+            margin-bottom:20px;
+            font-weight:bold;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="cart-container">
+
+<h1 class="cart-title">🛒 Your Shopping Cart</h1>
+
+{% if cart %}
+
+<p class="count">
+Total Items : {{ cart|length }}
+</p>
+
+{% for item in cart %}
+
+<div class="cart-item">
+
+<h3>{{ item }}</h3>
+
+<a href="/remove_from_cart/{{ loop.index0 }}" class="remove-btn">
+Remove
+</a>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<h2 class="empty">Your cart is empty 😔</h2>
+
+{% endif %}
+
+<center>
+<a href="/products" class="continue-btn">
+Continue Shopping
+</a>
+</center>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

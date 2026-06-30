@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - NutriNest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo-section">
+        <h1>NutriNest</h1>
+        <p>Healthy Choices, Delivered Fresh</p>
+    </div>
+</header>
+
+<section class="about">
+
+    <h2>Checkout</h2>
+
+    <form action="/order" method="POST">
+
+        <label>Product</label><br>
+        <input type="text" name="product" value="{{ product }}" readonly><br><br>
+
+        <label>Quantity</label><br>
+        <input type="number" name="quantity" value="1" min="1" required><br><br>
+
+        <label>Full Name</label><br>
+        <input type="text" name="name" required><br><br>
+
+
+        <label>Phone Number</label><br>
+        <input type="text" name="phone" required><br><br>
+
+        <label>Email</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <label>Delivery Address</label><br>
+        <textarea name="address" rows="4" required></textarea><br><br>
+
+        <label>Payment Method</label><br>
+
+        <input type="radio" name="payment" value="Cash on Delivery" checked>
+        Cash on Delivery
+
+        <br>
+
+        <input type="radio" name="payment" value="UPI">
+        UPI
+
+        <br>
+
+        <input type="radio" name="payment" value="Credit/Debit Card">
+        Credit/Debit Card
+
+        <br><br>
+
+        <button class="shop-btn" type="submit">
+            Place Order
+        </button>
+
+    </form>
+
+</section>
+
+</body>
+</html>

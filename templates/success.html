@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo-section">
+        <h1>NutriNest</h1>
+        <p class="tagline">Healthy Choices, Delivered Fresh</p>
+    </div>
+</header>
+
+<div class="success-box">
+
+    <h1>🎉 Order Placed Successfully!</h1>
+
+    <p>Thank you <b>{{ name }}</b>!</p>
+
+    <p>
+        Your order for
+        <b>{{ quantity }} kg of {{ product }}</b>
+        has been received.
+    </p>
+
+    <a href="{{ url_for('home') }}">
+        <button class="shop-btn">Back to Home</button>
+    </a>
+
+</div>
+
+<div class="chatbot-container">
+
+    <button id="chatbot-btn">💬</button>
+
+    <div class="chatbox" id="chatbox">
+        <div class="chat-header">
+            NutriNest Assistant 🌿
+        </div>
+
+        <div class="chat-body" id="chat-body">
+            <p><b>Bot:</b> Hi! How can I help you?</p>
+        </div>
+
+        <input
+            type="text"
+            id="user-input"
+            placeholder="Ask something..."
+        >
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+    </div>
+
+</div>
+
+</body>
+</html>

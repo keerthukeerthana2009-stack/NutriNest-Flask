@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buy Product</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Place Your Order</h1>
+
+<form action="/order" method="POST">
+
+    <label>Product</label><br>
+    <input type="text" name="product" value="{{ product }}" readonly><br><br>
+
+    <label>Your Name</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Phone Number</label><br>
+    <input type="text" name="phone" required><br><br>
+
+    <label>Address</label><br>
+    <textarea name="address" required></textarea><br><br>
+
+    <label>Quantity</label><br>
+    <input type="number" name="quantity" min="1" value="1"><br><br>
+
+    <button type="submit">Place Order</button>
+
+</form>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

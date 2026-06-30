@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blogs</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products - NutriNest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo-section">
+        <h1>NutriNest</h1>
+        <p class="tagline">Healthy Choices, Delivered Fresh</p>
+    </div>
+
+    <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <div class="dropdown">
+
+    <a href="#">Products ▾</a>
+
+    <div class="dropdown-content">
+        <a href="{{ url_for('almonds') }}">Almonds</a>
+        <a href="{{ url_for('cashews') }}">Cashews</a>
+        <a href="{{ url_for('walnuts') }}">Walnuts</a>
+        <a href="{{ url_for('kiwi') }}">Kiwi</a>
+        <a href="{{ url_for('pista') }}">Pistachios</a>
+        <a href="{{ url_for('dates') }}">Dates</a>
+        <a href="{{ url_for('drygrapes') }}">Dry Grapes</a>
+        <a href="{{ url_for('pumpkin') }}">Pumpkin Seeds</a>
+    </div>
+
+</div>
+</div>
+    <a href="{{ url_for('about') }}">About Us</a>
+    <a href="{{ url_for('blogs') }}">Blogs</a>
+    <a href="{{ url_for('contact') }}">Contact Us</a>
+
+    <a href="{{ url_for('cart') }}" class="cart-link">
+    🛒 {{ session.get('cart', [])|length }}
+</a>
+
+</nav>
+
+</header>   
+
+<h1>Health Blogs</h1>
+
+<div class="blog-card">
+
+<h2>5 Benefits of Almonds</h2>
+
+<p>
+Almonds are rich in Vitamin E, protein and healthy fats.
+</p>
+
+</div>
+
+<div class="blog-card">
+
+<h2>Why Walnuts Are Brain Food</h2>
+
+<p>
+Walnuts contain Omega-3 fatty acids.
+</p>
+
+</div>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-column">
+            <h3>🌰 NutriNest</h3>
+
+            <p>
+                Healthy Choices, Delivered Fresh.
+                <br>
+                Premium dry fruits, nuts and seeds
+                delivered to your doorstep.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+
+            <p><a href="{{ url_for('home') }}">Home</a></p>
+            <p><a href="{{ url_for('about') }}">About Us</a></p>
+            <p><a href="{{ url_for('blogs') }}">Blogs</a></p>
+            <p><a href="{{ url_for('contact') }}">Contact Us</a></p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Our Products</h4>
+
+            <p>🥜 Almonds</p>
+            <p>🌰 Cashews</p>
+            <p>🌿 Pistachios</p>
+            <p>🍇 Dry Grapes</p>
+            <p>🌱 Pumpkin Seeds</p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Contact Us</h4>
+
+            <p>📍 Bangalore, India</p>
+            <p>📞 +91 XXXXX XXXXX</p>
+            <p>✉ support@nutrinest.com</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>Made with ❤️ by Team NutriNest</p>
+        <p>© 2026 NutriNest. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<div class="chatbot">
+    💬
+</div>
+
+<a
+href="https://wa.me/919353651575"
+target="_blank"
+class="whatsapp-btn">
+    🟢
+</a>
+
+<div class="chatbot-container">
+
+    <button id="chatbot-btn">💬</button>
+
+    <div class="chatbox" id="chatbox">
+        <div class="chat-header">
+            NutriNest Assistant 🌿
+        </div>
+
+        <div class="chat-body" id="chat-body">
+            <p><b>Bot:</b> Hi! How can I help you?</p>
+        </div>
+
+        <input
+            type="text"
+            id="user-input"
+            placeholder="Ask something..."
+        >
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
